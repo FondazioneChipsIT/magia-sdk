@@ -79,8 +79,10 @@ extensions (e.g. `cv.elw` for the Event Unit); the atomic operations (`amo_utils
 tests) are only enabled with CV32E40PX and CV32E40X.
 
 The PULP cluster is compiled for CV32E40PX cores, independently of `control_core`, with the ISA
-`rv32imc_xcv*_zfinx_zhinxmin` (`PULP_XTEN` in `cmake/pulp_config.cmake`). The cluster cores do not
-support atomic operations: do not use `amo_utils.h` in cluster tasks.
+`rv32imac_xcv*_zfinx_zhinx_xcvbf_xcvhv_xcvbfv` with LLVM (native `_Float16` and `__bf16` arithmetic
+and their packed-SIMD instructions, as on the control core) and `rv32imac_xcv*_zfinx_zhinxmin` with
+GCC (`PULP_XTEN` in `cmake/pulp_config.cmake`).
+The cluster cores do not support atomic operations: do not use `amo_utils.h` in cluster tasks.
 
 ## Other tools
 

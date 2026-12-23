@@ -14,7 +14,9 @@ set(PULP_CORE_COUNT 8 CACHE STRING "Number of PULP cores per cluster")
 # ISA/ABI — same toolchain as CV32 Controller
 set(PULP_ARCH rv CACHE STRING "PULP32 ARCH prefix")
 set(PULP_XLEN 32 CACHE STRING "PULP32 XLEN")
-if (${COMPILER_NAME} STREQUAL "riscv64-unknown-elf-gcc" OR ${COMPILER_NAME} STREQUAL "LLVM")
+if (${COMPILER_NAME} STREQUAL "LLVM")
+set(PULP_XTEN imac_xcvalu_xcvbi_xcvbitmanip_xcvhwlp_xcvmac_xcvmem_xcvsimd_xcvelw_zfinx_zhinx_xcvbf_xcvhv_xcvbfv CACHE STRING "PULP32 ISA extensions")
+elseif (${COMPILER_NAME} STREQUAL "riscv64-unknown-elf-gcc")
 set(PULP_XTEN imac_xcvalu_xcvbi_xcvbitmanip_xcvhwlp_xcvmac_xcvmem_xcvsimd_xcvelw_zfinx_zhinxmin CACHE STRING "PULP32 ISA extensions")
 else ()
 set(PULP_XTEN imcxgap9 CACHE STRING "PULP32 ISA extensions")
@@ -74,9 +76,9 @@ set(PULP_CFLAGS_DEFINES
     "-DREDMULE_MM=${REDMULE_MM}"
     # "-save-temps"
 )
- 
+
 set(PULP_LINK_FLAGS
-    ${PULP_ARCH_FLAGS}      
+    ${PULP_ARCH_FLAGS}
     "-nostartfiles"
     "-nostdlib"
     "-Wl,-z,norelro"
